@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Button } from 'antd';
 import { Plus, Megaphone, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { IAnnouncement, ICreateAnnouncementDto, IUpdateAnnouncementDto } from '@myspend/libs';
@@ -55,59 +54,63 @@ export const AdminAnnouncementsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-gray-900 pb-24 md:pb-16 overflow-x-hidden">
+    <div className="min-h-screen bg-[#f4fbf4] text-[#161d19] pb-24 lg:pb-16 overflow-x-hidden">
       {/* Header */}
       <Header onOpenAddTransaction={() => setIsQuickAddOpen(true)} />
 
       {/* Main Container */}
-      <main className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 space-y-6">
+      <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-6">
         {/* Breadcrumb & Navigation */}
-        <div className="flex items-center gap-2 text-sm text-gray-500">
+        <div className="flex items-center gap-2 text-sm text-[#6c7a71]">
           <button
             type="button"
             onClick={() => navigate(AppRoutes.HOME)}
-            className="hover:text-emerald-700 flex items-center gap-1 transition-colors"
+            className="hover:text-[#006c49] flex items-center gap-1.5 font-medium transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Trang chủ
           </button>
           <span>/</span>
-          <span className="text-gray-900 font-semibold">Quản lý thông báo</span>
+          <span className="text-[#161d19] font-semibold">Quản lý thông báo</span>
         </div>
 
         {/* Page Title & Action Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 flex-shrink-0">
-              <Megaphone className="w-5 h-5" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#eef6ee] text-[#006c49] flex items-center justify-center shadow-sm flex-shrink-0">
+              <Megaphone className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-gray-900">Quản lý Thông báo Cập nhật</h1>
-              <p className="text-xs text-gray-500">
-                Tạo và quản lý các thông báo phiên bản mới (What's New) gửi đến người dùng
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#161d19]">
+                Quản lý Thông báo Cập nhật
+              </h1>
+              <p className="text-sm text-[#3c4a42]">
+                Tạo và quản lý các thông báo phiên bản mới (What&apos;s New) gửi đến người dùng
               </p>
             </div>
           </div>
 
-          <Button
-            type="primary"
+          <button
+            type="button"
             onClick={handleOpenCreate}
-            icon={<Plus className="w-4 h-4 stroke-[2.5]" />}
-            className="!bg-emerald-700 hover:!bg-emerald-800 !h-10 font-semibold shadow-md shadow-emerald-700/25 inline-flex items-center"
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-2xl bg-[#10b981] hover:bg-[#006c49] text-[#00422b] hover:text-white font-semibold text-sm shadow-[0_4px_16px_rgba(16,185,129,0.22)] transition-all flex-shrink-0 whitespace-nowrap"
           >
-            Tạo thông báo mới
-          </Button>
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Tạo thông báo mới</span>
+          </button>
         </div>
 
         {/* Announcements Table */}
-        <AdminAnnouncementTable
-          data={announcements}
-          loading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
-          onToggleActive={handleToggleActive}
-          deletingId={deleteMutation.isPending ? deleteMutation.variables : null}
-          togglingId={toggleActiveMutation.isPending ? toggleActiveMutation.variables : null}
-        />
+        <div className="bg-white rounded-[28px] p-4 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+          <AdminAnnouncementTable
+            data={announcements}
+            loading={isLoading}
+            onEdit={handleOpenEdit}
+            onDelete={handleDelete}
+            onToggleActive={handleToggleActive}
+            deletingId={deleteMutation.isPending ? deleteMutation.variables : null}
+            togglingId={toggleActiveMutation.isPending ? toggleActiveMutation.variables : null}
+          />
+        </div>
       </main>
 
       {/* Create / Edit Dialog */}

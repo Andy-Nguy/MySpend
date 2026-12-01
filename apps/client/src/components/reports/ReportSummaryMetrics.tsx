@@ -24,69 +24,89 @@ export const ReportSummaryMetrics: React.FC<ReportSummaryMetricsProps> = ({ stat
     : 0;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
       {/* Total Spending Card */}
-      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <div className="bg-white p-6 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-3.5">
         <div className="flex items-center justify-between">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+          <div className="p-2.5 bg-[#eef6ee] text-[#006c49] rounded-2xl">
             <Wallet className="w-5 h-5" />
           </div>
           {percentChange !== 0 && (
-            <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${
-              isIncrease ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600'
-            }`}>
-              {isIncrease ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-              {Math.abs(percentChange)}%
+            <div
+              className={`flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full ${
+                isIncrease
+                  ? 'bg-[#fc7c78]/15 text-[#c53030]'
+                  : 'bg-[#eef6ee] text-[#006c49]'
+              }`}
+            >
+              {isIncrease ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+              <span>{Math.abs(percentChange)}%</span>
             </div>
           )}
         </div>
         <div>
-          <p className="text-sm text-gray-500 font-medium">{t('reports.totalSpending')}</p>
-          <h3 className="text-2xl font-bold text-gray-900">{formatVND(totalSpending)}</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6c7a71]">
+            {t('reports.totalSpending')}
+          </p>
+          <h3 className="text-2xl font-bold text-[#161d19] mt-1 tabular-nums">
+            {formatVND(totalSpending)}
+          </h3>
         </div>
       </div>
 
       {/* Avg Daily Card */}
-      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <div className="bg-white p-6 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-3.5">
         <div className="flex items-center justify-between">
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+          <div className="p-2.5 bg-[#eef6ee] text-[#4b41e1] rounded-2xl">
             <CalendarDays className="w-5 h-5" />
           </div>
         </div>
         <div>
-          <p className="text-sm text-gray-500 font-medium">{t('reports.avgDaily')}</p>
-          <h3 className="text-2xl font-bold text-gray-900">{formatVND(averageDailySpending)}</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6c7a71]">
+            {t('reports.avgDaily')}
+          </p>
+          <h3 className="text-2xl font-bold text-[#161d19] mt-1 tabular-nums">
+            {formatVND(averageDailySpending)}
+          </h3>
         </div>
       </div>
 
       {/* Budget Remaining Card */}
-      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <div className="bg-white p-6 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-3.5">
         <div className="flex items-center justify-between">
-          <div className="p-2 bg-purple-50 text-purple-600 rounded-xl">
+          <div className="p-2.5 bg-[#eef6ee] text-[#006c49] rounded-2xl">
             <PiggyBank className="w-5 h-5" />
           </div>
           {budgetLimit > 0 && (
-            <span className="text-xs font-bold text-gray-400">
-              {t('reports.remainingPercent', { percent: 100 - budgetUtilization })}
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#eef6ee] text-[#006c49]">
+              {t('reports.remainingPercent', { percent: Math.max(0, 100 - budgetUtilization) })}
             </span>
           )}
         </div>
         <div>
-          <p className="text-sm text-gray-500 font-medium">{t('reports.remainingBudget')}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6c7a71]">
+            {t('reports.remainingBudget')}
+          </p>
           {budgetLimit > 0 ? (
             <>
-              <h3 className="text-2xl font-bold text-gray-900">{formatVND(remainingBudget)}</h3>
-              <div className="mt-3 h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+              <h3 className="text-2xl font-bold text-[#161d19] mt-1 tabular-nums">
+                {formatVND(remainingBudget)}
+              </h3>
+              <div className="mt-3 h-2 w-full bg-[#eef6ee] rounded-full overflow-hidden">
                 <div
-                  className={`h-full transition-all duration-500 ${
-                    budgetUtilization > 90 ? 'bg-rose-500' : budgetUtilization > 70 ? 'bg-amber-500' : 'bg-emerald-500'
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    budgetUtilization > 90
+                      ? 'bg-[#fc7c78]'
+                      : budgetUtilization > 70
+                      ? 'bg-[#f59e0b]'
+                      : 'bg-[#10b981]'
                   }`}
                   style={{ width: `${budgetUtilization}%` }}
                 />
               </div>
             </>
           ) : (
-            <p className="text-sm text-gray-400 italic mt-1">{t('reports.unbudgeted')}</p>
+            <p className="text-sm text-[#6c7a71] italic mt-2">{t('reports.unbudgeted')}</p>
           )}
         </div>
       </div>

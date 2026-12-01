@@ -109,7 +109,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
       </div>
 
       {/* Right Side: Form Container (Mobile & Desktop) */}
-      <div className="w-full md:w-1/2 flex items-center justify-center p-4 sm:p-8 md:p-12 lg:p-16 min-h-screen bg-slate-50 md:bg-gray-50/60 relative">
+      <div className="w-full md:w-1/2 flex items-center justify-center p-4 sm:p-8 md:p-12 lg:p-16 min-h-screen bg-[#f4fbf4] relative">
         {/* Language Switcher on Top Right of Auth */}
         <div className="absolute top-4 right-4 sm:top-6 sm:right-8 z-20">
           <LanguageSwitcher />
@@ -118,22 +118,22 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         <div className="w-full max-w-md">
           {/* Mobile Top Branding (< 768px) */}
           <div className="md:hidden flex items-center justify-center gap-2.5 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-700 to-emerald-500 flex items-center justify-center shadow-md shadow-emerald-700/20">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#006c49] to-[#10b981] flex items-center justify-center shadow-md shadow-emerald-700/20">
               <Wallet className="w-5 h-5 text-white" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-gray-900">
+            <span className="text-2xl font-bold tracking-tight text-[#161d19]">
               MySpend
             </span>
           </div>
 
           {/* Form Card */}
-          <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 p-6 sm:p-9 transition-all">
+          <div className="bg-white rounded-[28px] shadow-[0_12px_36px_rgba(0,0,0,0.04)] p-6 sm:p-9 transition-all">
             {/* Header */}
             <div className="mb-6">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-1.5">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#161d19] mb-1.5">
                 {title}
               </h2>
-              <p className="text-sm text-gray-500 leading-relaxed">
+              <p className="text-sm text-[#3c4a42] leading-relaxed">
                 {subtitle}
               </p>
             </div>
