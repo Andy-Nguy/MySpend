@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DatePicker, Segmented, Select } from 'antd';
-import { PieChart as PieIcon, Calendar } from 'lucide-react';
+import { PieChart as PieIcon, Calendar, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import { Header } from '../components/dashboard/Header';
@@ -17,7 +17,7 @@ const { RangePicker } = DatePicker;
 
 export const ReportsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const [filterMode, setFilterMode] = useState<'today' | 'week' | 'month' | 'custom'>('today');
+  const [filterMode, setFilterMode] = useState<'today' | 'week' | 'month' | 'custom'>('month');
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>(undefined);
   const [customRange, setCustomRange] = useState<[string, string]>([
     dayjs().startOf('month').format('YYYY-MM-DD'),
@@ -57,24 +57,37 @@ export const ReportsPage: React.FC = () => {
   const isLoading = isBreakdownLoading || isStatsLoading;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-gray-900 pb-24 md:pb-16 overflow-x-hidden">
+    <div className="min-h-screen bg-[#f4fbf4] text-[#161d19] pb-24 lg:pb-16 overflow-x-hidden">
       <Header onOpenAddTransaction={() => setIsQuickAddOpen(true)} />
 
-      <main className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 space-y-6">
-        {/* Title Bar */}
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
-            <PieIcon className="w-6 h-6" />
+      <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-6">
+        {/* Top Title Strip */}
+        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#eef6ee] text-[#006c49] flex items-center justify-center shadow-sm flex-shrink-0">
+              <PieIcon className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-[30px] font-bold tracking-tight text-[#161d19] leading-tight">
+                {t('reports.title')}
+              </h1>
+              <p className="text-sm text-[#3c4a42]">{t('reports.subtitle')}</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">{t('reports.title')}</h1>
-            <p className="text-xs text-gray-500">{t('reports.subtitle')}</p>
-          </div>
-        </div>
+
+          <button
+            type="button"
+            onClick={() => setIsQuickAddOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl bg-[#10b981] hover:bg-[#006c49] text-[#00422b] hover:text-white font-semibold text-sm shadow-[0_4px_16px_rgba(16,185,129,0.22)] transition-all flex-shrink-0 whitespace-nowrap"
+          >
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>{t('dashboard.quickRecord')}</span>
+          </button>
+        </section>
 
         {/* Filter Bar */}
-        <div className="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white p-4 sm:p-5 rounded-[24px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <Segmented
               value={filterMode}
               onChange={(val) => setFilterMode(val as 'today' | 'week' | 'month' | 'custom')}
@@ -84,17 +97,18 @@ export const ReportsPage: React.FC = () => {
                 { label: isVi ? 'Tháng này' : 'This Month', value: 'month' },
                 { label: isVi ? 'Tùy chọn' : 'Custom', value: 'custom' },
               ]}
-              className="!bg-gray-100 w-full sm:w-auto"
+              className="!bg-[#eef6ee] !p-1 !rounded-2xl w-full md:w-auto"
             />
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2 w-full md:w-auto">
               <Select
                 placeholder={isVi ? 'Tất cả danh mục' : 'All categories'}
-                className="w-full sm:w-48"
+                className="w-full md:w-56"
+                size="large"
                 allowClear
                 value={selectedCategory}
                 onChange={setSelectedCategory}
-                options={categories?.map((cat: any) => ({
+                options={categories?.map((cat) => ({
                   label: cat.name,
                   value: cat.id,
                 }))}
@@ -103,11 +117,11 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           {filterMode === 'custom' && (
-            <div className="flex items-center justify-center sm:justify-end gap-2 pt-2 border-t border-gray-100">
-              <Calendar className="w-4 h-4 text-emerald-700" />
+            <div className="flex items-center justify-center md:justify-end gap-2.5 pt-3 border-t border-[#eef6ee]">
+              <Calendar className="w-4 h-4 text-[#006c49]" />
               <RangePicker
                 size="large"
-                className="!rounded-xl"
+                className="!rounded-2xl"
                 format="DD/MM/YYYY"
                 defaultValue={[dayjs().startOf('month'), dayjs().endOf('month')]}
                 onChange={handleRangeChange}
@@ -118,7 +132,7 @@ export const ReportsPage: React.FC = () => {
 
         {isLoading && !breakdownItems ? (
           <div className="flex flex-col items-center justify-center py-20 space-y-4">
-            <LoadingSpinner size="lg" tip="Đang phân tích dữ liệu..." />
+            <LoadingSpinner size="lg" tip={isVi ? 'Đang phân tích dữ liệu...' : 'Analyzing data...'} />
           </div>
         ) : (
           <>

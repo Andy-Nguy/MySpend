@@ -6,6 +6,18 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          "'Inter Variable'",
+          '-apple-system',
+          'BlinkMacSystemFont',
+          "'Segoe UI'",
+          'Roboto',
+          "'Helvetica Neue'",
+          'Arial',
+          'sans-serif',
+        ],
+      },
       screens: {
         xs: '480px', // Extra small breakpoint for fine-grained mobile control
       },

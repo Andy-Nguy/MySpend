@@ -3,7 +3,6 @@ import {
   Alert,
   Avatar,
   Button,
-  Card,
   DatePicker,
   Form,
   Input,
@@ -11,8 +10,6 @@ import {
   message,
   Popconfirm,
   Tag,
-  Tooltip,
-  Typography,
 } from 'antd';
 import {
   ArrowLeft,
@@ -21,7 +18,6 @@ import {
   Fingerprint,
   Lock,
   Phone,
-  Plus,
   ShieldCheck,
   Smartphone,
   Trash2,
@@ -37,8 +33,6 @@ import { useAuth } from '../context/AuthContext';
 import { IChangePasswordData, IUpdateProfileData, profileService } from '../services/profile.service';
 import { passkeyService, IUserPasskeyItem } from '../services/passkey.service';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
-
-const { Title, Text } = Typography;
 
 export const Profile: React.FC = () => {
   const { t } = useTranslation();
@@ -115,7 +109,6 @@ export const Profile: React.FC = () => {
 
   const isNewUser = (location.state as { isNewUser?: boolean })?.isNewUser;
 
-  // Initialize form fields from current authenticated user
   useEffect(() => {
     if (user) {
       profileForm.setFieldsValue({
@@ -204,23 +197,28 @@ export const Profile: React.FC = () => {
     }
   };
 
+  const fullName =
+    user?.displayName ||
+    `${user?.firstName || ''} ${user?.lastName || ''}`.trim() ||
+    user?.email;
+
   return (
-    <div className="min-h-screen bg-slate-50 text-gray-900 pb-16">
+    <div className="min-h-screen bg-[#f4fbf4] text-[#161d19] pb-16 overflow-x-hidden">
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200/80 transition-all">
+      <header className="sticky top-0 z-30 bg-[#f4fbf4]/85 backdrop-blur-md border-b border-[#e3eae3] transition-all">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(AppRoutes.HOME)}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-gray-100/80 text-gray-700 text-sm font-semibold transition-colors focus:outline-none"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#eef6ee] text-[#161d19] text-sm font-semibold shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-colors focus:outline-none"
           >
-            <ArrowLeft className="w-4 h-4 text-emerald-700" />
+            <ArrowLeft className="w-4 h-4 text-[#006c49]" />
             <span>{isNewUser ? t('common.cancel') : t('nav.dashboard')}</span>
           </button>
 
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <span className="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            <span className="text-xs sm:text-sm font-bold text-[#006c49] bg-[#eef6ee] px-3.5 py-1.5 rounded-full">
               {isNewUser ? t('profile.welcomeNewUser') : t('profile.title')}
             </span>
           </div>
@@ -228,7 +226,7 @@ export const Profile: React.FC = () => {
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
         {/* First Time Registration Welcome Alert Banner */}
         {isNewUser && (
           <Alert
@@ -236,45 +234,48 @@ export const Profile: React.FC = () => {
             description={t('profile.welcomeNewUserDesc')}
             type="success"
             showIcon
-            icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />}
-            className="!rounded-2xl !border-emerald-200 !bg-emerald-50/80 shadow-sm"
+            icon={<CheckCircle2 className="w-5 h-5 text-[#006c49]" />}
+            className="!rounded-[24px] !border-[#10b981]/30 !bg-[#eef6ee] shadow-sm"
           />
         )}
 
-        {/* Profile Card Header Info */}
-        <Card className="!rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
-          <div className="flex flex-col sm:flex-row items-center gap-6 p-2">
+        {/* Profile Hero Card */}
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#161d19] via-[#1c2620] to-[#0f1713] text-white p-6 sm:p-8 shadow-[0_12px_32px_rgba(22,29,25,0.14)]">
+          <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#10b981]/15 blur-2xl pointer-events-none" />
+          <div className="relative flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
             <Avatar
-              size={80}
+              size={84}
               src={user?.avatarUrl}
-              icon={<User className="w-10 h-10 text-emerald-700" />}
-              className="bg-emerald-100 text-emerald-800 border-2 border-emerald-500/20 shadow-inner flex-shrink-0"
+              icon={<User className="w-10 h-10 text-[#10b981]" />}
+              className="bg-[#00422b] border-2 border-[#10b981]/40 shadow-lg flex-shrink-0"
             />
-            <div className="text-center sm:text-left space-y-1">
-              <Title level={4} className="!mb-0 !text-gray-900 !font-bold">
-                {user?.displayName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.email}
-              </Title>
-              <Text type="secondary" className="text-sm block">
-                {user?.email}
-              </Text>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 mt-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Verified Account
-              </span>
+            <div className="text-center sm:text-left space-y-1.5 min-w-0">
+              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
+                {fullName}
+              </h2>
+              <p className="text-sm text-white/70 truncate">{user?.email}</p>
+              <div className="pt-1">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6ee7b7] bg-[#10b981]/15 px-3 py-1 rounded-full border border-[#10b981]/25">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Verified Account
+                </span>
+              </div>
             </div>
           </div>
-        </Card>
+        </div>
 
         {/* Form 1: Personal Details */}
-        <Card
-          title={
-            <div className="flex items-center gap-2 text-gray-900 font-bold text-base py-1">
-              <User className="w-5 h-5 text-emerald-700" />
-              <span>{t('profile.personalInfo')}</span>
+        <section className="bg-white rounded-[28px] p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#eef6ee]">
+            <div className="w-10 h-10 rounded-2xl bg-[#eef6ee] text-[#006c49] flex items-center justify-center flex-shrink-0">
+              <User className="w-5 h-5" />
             </div>
-          }
-          className="!rounded-2xl shadow-sm border border-gray-200/80"
-        >
+            <div>
+              <h3 className="text-base font-bold text-[#161d19]">{t('profile.personalInfo')}</h3>
+              <p className="text-xs text-[#6c7a71]">{t('profile.subtitle')}</p>
+            </div>
+          </div>
+
           <Form
             form={profileForm}
             layout="vertical"
@@ -284,37 +285,37 @@ export const Profile: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Form.Item
                 name="firstName"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.firstName')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.firstName')}</span>}
               >
-                <Input placeholder="e.g. John" size="large" className="!rounded-xl" />
+                <Input placeholder="e.g. John" size="large" className="!rounded-2xl" />
               </Form.Item>
 
               <Form.Item
                 name="lastName"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.lastName')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.lastName')}</span>}
               >
-                <Input placeholder="e.g. Doe" size="large" className="!rounded-xl" />
+                <Input placeholder="e.g. Doe" size="large" className="!rounded-2xl" />
               </Form.Item>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Form.Item
                 name="displayName"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.displayName')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.displayName')}</span>}
               >
-                <Input placeholder="e.g. Johnny" size="large" className="!rounded-xl" />
+                <Input placeholder="e.g. Johnny" size="large" className="!rounded-2xl" />
               </Form.Item>
 
               <Form.Item
                 name="mobileNumber"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.mobileNumber')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.mobileNumber')}</span>}
                 rules={[{ pattern: /^\+?[0-9\s-]{8,20}$/, message: 'Please enter a valid phone number' }]}
               >
                 <Input
-                  prefix={<Phone className="w-4 h-4 text-gray-400 mr-1" />}
+                  prefix={<Phone className="w-4 h-4 text-[#6c7a71] mr-1" />}
                   placeholder="+84 912 345 678"
                   size="large"
-                  className="!rounded-xl"
+                  className="!rounded-2xl"
                 />
               </Form.Item>
             </div>
@@ -322,12 +323,12 @@ export const Profile: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Form.Item
                 name="dateOfBirth"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.dateOfBirth')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.dateOfBirth')}</span>}
               >
                 <DatePicker
-                  className="w-full !rounded-xl"
+                  className="w-full !rounded-2xl"
                   size="large"
-                  suffixIcon={<Calendar className="w-4 h-4 text-gray-400" />}
+                  suffixIcon={<Calendar className="w-4 h-4 text-[#6c7a71]" />}
                   placeholder="YYYY-MM-DD"
                   format="YYYY-MM-DD"
                 />
@@ -335,41 +336,41 @@ export const Profile: React.FC = () => {
 
               <Form.Item
                 name="avatarUrl"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.avatarUrl')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.avatarUrl')}</span>}
                 rules={[{ type: 'url', message: 'Please enter a valid image URL' }]}
               >
-                <Input placeholder="https://example.com/avatar.jpg" size="large" className="!rounded-xl" />
+                <Input placeholder="https://example.com/avatar.jpg" size="large" className="!rounded-2xl" />
               </Form.Item>
             </div>
 
             <Form.Item
               name="email"
               label={
-                <span className="text-sm font-semibold text-gray-700">
-                  {t('profile.email')} <span className="text-gray-400 font-normal">{t('profile.emailReadonly')}</span>
+                <span className="text-sm font-semibold text-[#3c4a42]">
+                  {t('profile.email')} <span className="text-[#6c7a71] font-normal">{t('profile.emailReadonly')}</span>
                 </span>
               }
             >
-              <Input size="large" disabled className="!rounded-xl !bg-gray-100 !text-gray-500" />
+              <Input size="large" disabled className="!rounded-2xl !bg-[#f4fbf4] !text-[#6c7a71]" />
             </Form.Item>
 
-            <div className="pt-3 pb-1 border-t border-gray-100">
+            <div className="pt-4 pb-1 border-t border-[#eef6ee]">
               <div className="flex items-center gap-2 mb-3">
-                <Wallet className="w-4 h-4 text-emerald-700" />
-                <span className="text-sm font-bold text-gray-800">{t('profile.financialSettings')}</span>
+                <Wallet className="w-4 h-4 text-[#006c49]" />
+                <span className="text-sm font-bold text-[#161d19]">{t('profile.financialSettings')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Form.Item
                   name="initialBalance"
                   label={
                     <div>
-                      <span className="text-sm font-semibold text-gray-700">{t('profile.startingBalance')}</span>
-                      <p className="text-xs text-gray-400 font-normal">{t('profile.startingBalanceDesc')}</p>
+                      <span className="text-sm font-semibold text-[#3c4a42]">{t('profile.startingBalance')}</span>
+                      <p className="text-xs text-[#6c7a71] font-normal">{t('profile.startingBalanceDesc')}</p>
                     </div>
                   }
                 >
                   <InputNumber
-                    className="w-full !rounded-xl"
+                    className="w-full !rounded-2xl"
                     size="large"
                     formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
                     parser={(value) => (value ? Number(value.replace(/\$\s?|(,*)/g, '')) : 0)}
@@ -382,13 +383,13 @@ export const Profile: React.FC = () => {
                   name="monthlyBudget"
                   label={
                     <div>
-                      <span className="text-sm font-semibold text-gray-700">{t('profile.monthlyBudget')}</span>
-                      <p className="text-xs text-gray-400 font-normal">{t('profile.monthlyBudgetDesc')}</p>
+                      <span className="text-sm font-semibold text-[#3c4a42]">{t('profile.monthlyBudget')}</span>
+                      <p className="text-xs text-[#6c7a71] font-normal">{t('profile.monthlyBudgetDesc')}</p>
                     </div>
                   }
                 >
-                  <InputNumber
-                    className="w-full !rounded-xl"
+                  <InputNumber<number>
+                    className="w-full !rounded-2xl"
                     size="large"
                     min={0}
                     formatter={(value) => (value ? `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '')}
@@ -405,43 +406,42 @@ export const Profile: React.FC = () => {
                 type="primary"
                 htmlType="submit"
                 loading={isUpdatingProfile}
-                className="!bg-emerald-700 hover:!bg-emerald-800 !h-11 !px-8 !font-semibold !rounded-xl border-none shadow-md shadow-emerald-700/20"
+                className="!bg-[#10b981] hover:!bg-[#006c49] !text-[#00422b] hover:!text-white !h-11 !px-7 !font-semibold !rounded-2xl border-none shadow-[0_4px_16px_rgba(16,185,129,0.22)]"
               >
                 {isNewUser ? t('profile.saveAndContinue') : t('profile.saveChanges')}
               </Button>
             </div>
           </Form>
-        </Card>
+        </section>
 
         {/* Biometric / FaceID Security Card */}
         {!isNewUser && (
-          <Card
-            title={
-              <div className="flex items-center gap-2 text-gray-900 font-bold text-base py-1">
-                <Fingerprint className="w-5 h-5 text-emerald-700" />
-                <span>{t('profile.passkey.title')}</span>
+          <section className="bg-white rounded-[28px] p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-[#eef6ee]">
+              <div className="w-10 h-10 rounded-2xl bg-[#eef6ee] text-[#006c49] flex items-center justify-center flex-shrink-0">
+                <Fingerprint className="w-5 h-5" />
               </div>
-            }
-            className="!rounded-2xl shadow-sm border border-gray-200/80"
-          >
+              <h3 className="text-base font-bold text-[#161d19]">{t('profile.passkey.title')}</h3>
+            </div>
+
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#eef6ee]/70">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-gray-900 text-sm">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-bold text-[#161d19] text-sm">
                       {t('profile.passkey.subtitleTitle')}
                     </span>
                     {passkeys.length > 0 ? (
-                      <Tag color="success" className="!rounded-full !px-2.5">
+                      <Tag color="success" className="!rounded-full !px-2.5 !border-none">
                         {t('profile.passkey.activeCount', { count: passkeys.length })}
                       </Tag>
                     ) : (
-                      <Tag color="default" className="!rounded-full !px-2.5">
+                      <Tag color="default" className="!rounded-full !px-2.5 !border-none">
                         {t('profile.passkey.inactive')}
                       </Tag>
                     )}
                   </div>
-                  <p className="text-xs text-gray-600 !mb-0">
+                  <p className="text-xs text-[#3c4a42] !mb-0">
                     {t('profile.passkey.description')}
                   </p>
                 </div>
@@ -452,38 +452,38 @@ export const Profile: React.FC = () => {
                     icon={<Fingerprint className="w-4 h-4" />}
                     loading={isRegisteringPasskey}
                     onClick={handleRegisterPasskey}
-                    className="!bg-emerald-700 hover:!bg-emerald-800 !h-10 !px-5 !font-semibold !rounded-xl border-none shadow-sm shadow-emerald-700/20 flex-shrink-0"
+                    className="!bg-[#10b981] hover:!bg-[#006c49] !text-[#00422b] hover:!text-white !h-10 !px-5 !font-semibold !rounded-2xl border-none shadow-[0_4px_16px_rgba(16,185,129,0.22)] flex-shrink-0"
                   >
                     {t('profile.passkey.enableButton')}
                   </Button>
                 ) : (
-                  <span className="text-xs text-amber-700 font-medium bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200">
+                  <span className="text-xs text-amber-700 font-medium bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
                     {t('profile.passkey.unsupported')}
                   </span>
                 )}
               </div>
 
               {/* List of enrolled passkey devices */}
-              {passkeys.length > 0 && (
-                <div className="pt-2">
-                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+              {!loadingPasskeys && passkeys.length > 0 && (
+                <div className="pt-1">
+                  <p className="text-xs font-bold text-[#6c7a71] uppercase tracking-wider mb-2.5">
                     {t('profile.passkey.connectedDevices', { count: passkeys.length })}
                   </p>
-                  <div className="divide-y divide-gray-100 rounded-xl border border-gray-100 overflow-hidden bg-gray-50/50">
+                  <div className="space-y-2">
                     {passkeys.map((pk) => (
                       <div
                         key={pk.id}
-                        className="flex items-center justify-between p-3 sm:px-4"
+                        className="flex items-center justify-between p-3.5 rounded-2xl bg-[#f4fbf4]/80 hover:bg-[#eef6ee] transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                          <div className="w-9 h-9 rounded-xl bg-white text-[#006c49] shadow-sm flex items-center justify-center">
                             <Smartphone className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-gray-800 !mb-0">
+                            <p className="text-sm font-semibold text-[#161d19] !mb-0">
                               {pk.deviceName}
                             </p>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-[#6c7a71]">
                               {t('profile.passkey.enrolledAt', {
                                 date: dayjs(pk.createdAt).format('DD/MM/YYYY HH:mm'),
                               })}
@@ -503,7 +503,7 @@ export const Profile: React.FC = () => {
                             type="text"
                             danger
                             icon={<Trash2 className="w-4 h-4" />}
-                            className="!w-8 !h-8 !p-0 !rounded-lg"
+                            className="!w-8 !h-8 !p-0 !rounded-xl hover:!bg-white"
                           />
                         </Popconfirm>
                       </div>
@@ -512,20 +512,19 @@ export const Profile: React.FC = () => {
                 </div>
               )}
             </div>
-          </Card>
+          </section>
         )}
 
         {/* Form 2: Security & Change Password (Only shown for existing users) */}
         {!isNewUser && (
-          <Card
-            title={
-              <div className="flex items-center gap-2 text-gray-900 font-bold text-base py-1">
-                <Lock className="w-5 h-5 text-emerald-700" />
-                <span>{t('profile.security')}</span>
+          <section className="bg-white rounded-[28px] p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-[#eef6ee]">
+              <div className="w-10 h-10 rounded-2xl bg-[#eef6ee] text-[#006c49] flex items-center justify-center flex-shrink-0">
+                <Lock className="w-5 h-5" />
               </div>
-            }
-            className="!rounded-2xl shadow-sm border border-gray-200/80"
-          >
+              <h3 className="text-base font-bold text-[#161d19]">{t('profile.security')}</h3>
+            </div>
+
             <Form
               form={passwordForm}
               layout="vertical"
@@ -534,20 +533,20 @@ export const Profile: React.FC = () => {
             >
               <Form.Item
                 name="currentPassword"
-                label={<span className="text-sm font-semibold text-gray-700">{t('profile.currentPassword')}</span>}
+                label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.currentPassword')}</span>}
                 rules={[{ required: true, message: 'Please enter your current password' }]}
               >
                 <Input.Password
                   placeholder="••••••••"
                   size="large"
-                  className="!rounded-xl"
+                  className="!rounded-2xl"
                 />
               </Form.Item>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Form.Item
                   name="newPassword"
-                  label={<span className="text-sm font-semibold text-gray-700">{t('profile.newPassword')}</span>}
+                  label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.newPassword')}</span>}
                   rules={[
                     { required: true, message: 'Please enter a new password' },
                     { min: 6, message: 'Password must be at least 6 characters' },
@@ -556,13 +555,13 @@ export const Profile: React.FC = () => {
                   <Input.Password
                     placeholder="At least 6 characters"
                     size="large"
-                    className="!rounded-xl"
+                    className="!rounded-2xl"
                   />
                 </Form.Item>
 
                 <Form.Item
                   name="confirmNewPassword"
-                  label={<span className="text-sm font-semibold text-gray-700">{t('profile.confirmNewPassword')}</span>}
+                  label={<span className="text-sm font-semibold text-[#3c4a42]">{t('profile.confirmNewPassword')}</span>}
                   dependencies={['newPassword']}
                   rules={[
                     { required: true, message: 'Please confirm your new password' },
@@ -579,7 +578,7 @@ export const Profile: React.FC = () => {
                   <Input.Password
                     placeholder="Re-enter new password"
                     size="large"
-                    className="!rounded-xl"
+                    className="!rounded-2xl"
                   />
                 </Form.Item>
               </div>
@@ -589,13 +588,13 @@ export const Profile: React.FC = () => {
                   type="primary"
                   htmlType="submit"
                   loading={isChangingPassword}
-                  className="!bg-emerald-700 hover:!bg-emerald-800 !h-11 !px-8 !font-semibold !rounded-xl border-none shadow-md shadow-emerald-700/20"
+                  className="!bg-[#10b981] hover:!bg-[#006c49] !text-[#00422b] hover:!text-white !h-11 !px-7 !font-semibold !rounded-2xl border-none shadow-[0_4px_16px_rgba(16,185,129,0.22)]"
                 >
                   {t('profile.saveChanges')}
                 </Button>
               </div>
             </Form>
-          </Card>
+          </section>
         )}
       </main>
     </div>
